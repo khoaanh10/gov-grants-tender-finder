@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSF Grant Budget Rules (PAPPG): Two-Month Salary Cap &amp; Direct Costs | GovGrants Terminal</title>
+  <meta
+    name="description"
+    content="Master National Science Foundation (NSF) PAPPG budget rules: the senior personnel two-month salary rule, equipment capitalization thresholds, participant support costs, and indirect rates."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/gov-grants-tender-finder/guides/nsf-awards-budget-pappg-rules.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "NSF Grant Budget Rules (PAPPG): Senior Personnel Two-Month Cap, Indirect Costs & Equipment",
+    "description": "Budget structuring rules under the NSF Proposal & Award Policies & Procedures Guide (PAPPG), including senior personnel limits, equipment capitalization, and participant support.",
+    "url": "https://khoaanh10.github.io/gov-grants-tender-finder/guides/nsf-awards-budget-pappg-rules.html",
+    "author": { "@type": "Organization", "name": "GovGrants Terminal" },
+    "publisher": { "@type": "Organization", "name": "GovGrants Terminal" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the NSF two-month senior personnel salary rule work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under NSF PAPPG Chapter II.D.2, NSF normally limits salary compensation requested for senior/key personnel across all active NSF awards combined to no more than two months of their regular annual salary in any one year unless explicitly justified and approved."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are NSF Participant Support Costs subject to indirect costs (F&A)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Under 2 CFR 200 and NSF PAPPG rules, Participant Support Costs (such as workshop stipends, trainee travel, or subsistence) must be excluded from the Modified Total Direct Cost (MTDC) base and cannot carry indirect costs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should cloud GPU compute be budgeted in an NSF AI proposal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "External cloud compute services (AWS, GCP, Azure, or specialized GPU clusters) are typically budgeted under Other Direct Costs (Line G.6 Other or G.5 Consultant/Services depending on institutional policy) rather than Equipment, and remain subject to MTDC indirect cost rules."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">GF</span>
+        <span>GovGrants Terminal<span class="brand-sub">Federal Grants &amp; Sovereign Procurement Feed</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../">Live Explorer</a>
+        <a href="./">All 8 Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Funding APIs &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Live Terminal</a> / <a href="./">Guides</a> / <span>NSF PAPPG Budget Rules</span>
+    </nav>
+
+    <article class="article-card">
+      <span class="guide-tag">Guide 04 · NSF Budget Compliance</span>
+      <h1>NSF Grant Budget Rules (PAPPG): Two-Month Salary Cap, Equipment &amp; Indirect Costs</h1>
+      <div class="article-meta">
+        <span>Policy Manual: NSF PAPPG (2 CFR 200)</span>
+        <span>Data Feed: NSF Awards API</span>
+        <span>Track: Standard &amp; Continuing Grants</span>
+      </div>
+
+      <p>
+        National Science Foundation budgets undergo rigorous scrutiny from Division of Grants and Agreements (DGA)
+        specialists after peer review. Even top-ranked proposals face award delays or budget reductions when senior
+        personnel effort, participant support exclusions, or equipment definitions violate the
+        <strong>Proposal &amp; Award Policies &amp; Procedures Guide (PAPPG)</strong>.
+      </p>
+
+      <h2>1. Core NSF Budget Line Rules</h2>
+      <table class="article-table">
+        <thead>
+          <tr>
+            <th>Budget Category</th>
+            <th>PAPPG Rule / Cap</th>
+            <th>Included in MTDC Indirect Base?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Senior / Key Personnel (Line A)</strong></td>
+            <td>General 2-month cumulative cap per year across all NSF awards</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td><strong>Equipment (Line D)</strong></td>
+            <td>Tangible nonexpendable property &ge; $10,000 unit cost (per 2 CFR 200 update) &amp; &gt; 1 yr life</td>
+            <td>No (excluded from MTDC)</td>
+          </tr>
+          <tr>
+            <td><strong>Participant Support Costs (Line F)</strong></td>
+            <td>Non-employee stipends, travel, subsistence for trainees/workshops</td>
+            <td>No (strictly excluded from MTDC)</td>
+          </tr>
+          <tr>
+            <td><strong>Subawards (Line G.5)</strong></td>
+            <td>Separate subrecipient budget + justification required</td>
+            <td>First $50,000 (or $25,000 per NICRA vintage) per subaward</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Compute &amp; APIs (Line G.6)</strong></td>
+            <td>Must break out GPU/storage unit pricing in Budget Justification</td>
+            <td>Yes (unless institutional policy classifies as subaward)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Mandatory Plans &amp; Supplemental Compliance</h2>
+      <ul>
+        <li><strong>Postdoctoral &amp; Graduate Mentoring Plans:</strong> Required whenever a budget requests any funding for postdoctoral researchers or graduate students—omission triggers automated return without review.</li>
+        <li><strong>Data Management &amp; Sharing Plan:</strong> Up to 2 pages specifying repositories, dataset licensing, and preservation timelines (especially scrutinized in CISE and AI Institute solicitations).</li>
+        <li><strong>Zero Voluntary Committed Cost Sharing:</strong> NSF explicitly prohibits unrequested cost sharing in standard proposals; listing uncompensated effort or donated equipment in the budget narrative can trigger non-compliance rejection.</li>
+      </ul>
+
+      <div class="article-callout">
+        <strong>Benchmark Against Funded Awards:</strong> Explore the <strong>NSF Awards</strong> tab in our
+        <a href="../">Live Explorer</a> to inspect actual <code>estimatedTotalAmt</code> figures, program codes, and
+        awarded AI research abstracts across US institutions.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How does the NSF two-month senior personnel salary rule work?</h3>
+        <p>
+          Under NSF PAPPG Chapter II.D.2, NSF normally limits salary compensation requested for senior/key personnel across all
+          active NSF awards combined to no more than two months of their regular annual salary in any one year unless explicitly
+          justified and approved.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Are NSF Participant Support Costs subject to indirect costs (F&amp;A)?</h3>
+        <p>
+          No. Under 2 CFR 200 and NSF PAPPG rules, Participant Support Costs (such as workshop stipends, trainee travel, or
+          subsistence) must be excluded from the Modified Total Direct Cost (MTDC) base and cannot carry indirect costs.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>How should cloud GPU compute be budgeted in an NSF AI proposal?</h3>
+        <p>
+          External cloud compute services (AWS, GCP, Azure, or specialized GPU clusters) are typically budgeted under Other
+          Direct Costs (Line G.6 Other) rather than Equipment, and remain subject to MTDC indirect cost rules.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GovGrants Terminal · Guide 04</span>
+      <span><a href="../">Live Explorer</a> · <a href="./">All 8 Guides</a> · <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Funding APIs</a></span>
+    </div>
+  </footer>
+</body>
+</html>

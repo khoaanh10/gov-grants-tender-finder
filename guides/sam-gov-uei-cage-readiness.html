@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAM.gov, UEI &amp; CAGE Code Readiness: Federal Pre-Award Checklist | GovGrants Terminal</title>
+  <meta
+    name="description"
+    content="Step-by-step pre-award registration sequencing for US federal grants and contracts: SAM.gov entity validation, 12-character UEI, DLA CAGE/NCAGE codes, and Grants.gov AOR roles."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/gov-grants-tender-finder/guides/sam-gov-uei-cage-readiness.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "SAM.gov, UEI & CAGE Code Readiness: Avoiding Pre-Award Disqualification on Federal Grants",
+    "description": "Operational checklist covering SAM.gov Unique Entity ID (UEI) validation, CAGE/NCAGE assignment, IRS TIN verification, and Grants.gov Authorized Organization Representative setup.",
+    "url": "https://khoaanh10.github.io/gov-grants-tender-finder/guides/sam-gov-uei-cage-readiness.html",
+    "author": { "@type": "Organization", "name": "GovGrants Terminal" },
+    "publisher": { "@type": "Organization", "name": "GovGrants Terminal" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long does initial SAM.gov entity registration take before submitting to Grants.gov?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Plan for 3 to 6 weeks. Entity documentation validation, IRS Taxpayer Identification Number (TIN) matching, and DLA CAGE code assignment run sequentially and can delay Grants.gov submission if started near a NOFO deadline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Did the Unique Entity ID (UEI) replace DUNS numbers for federal grants?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Since April 2022, the 12-character alphanumeric Unique Entity ID generated directly inside SAM.gov completely replaced Dun & Bradstreet DUNS numbers across Grants.gov, NSF, NIH, and federal procurement."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What causes the most common Grants.gov rejection at submission time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Expired annual SAM.gov renewal or lacking the Authorized Organization Representative (AOR) role linked to the Entity Administrator inside Grants.gov Workspace prevents final SF-424 transmission."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">GF</span>
+        <span>GovGrants Terminal<span class="brand-sub">Federal Grants &amp; Sovereign Procurement Feed</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../">Live Explorer</a>
+        <a href="./">All 8 Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Funding APIs &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Live Terminal</a> / <a href="./">Guides</a> / <span>SAM.gov &amp; UEI Readiness</span>
+    </nav>
+
+    <article class="article-card">
+      <span class="guide-tag">Guide 06 · Federal Entity Infrastructure</span>
+      <h1>SAM.gov, UEI &amp; CAGE Code Readiness: Avoiding Pre-Award Disqualification</h1>
+      <div class="article-meta">
+        <span>Systems: SAM.gov · Grants.gov · eRA Commons · Research.gov</span>
+        <span>Lead Time: 3–6 Weeks</span>
+        <span>Renewal Cycle: Annual</span>
+      </div>
+
+      <p>
+        Every year, strong technical proposals fail before peer review because entity registrations inside
+        <strong>SAM.gov</strong>, <strong>Grants.gov</strong>, or agency portals remain in validation hold at 5:00 PM
+        local deadline. Federal portals block late submissions automatically—even when an entity validation ticket is
+        already open with the Federal Service Desk.
+      </p>
+
+      <h2>1. Five-Stage Registration Sequencing</h2>
+      <table class="article-table">
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>Portal / Authority</th>
+            <th>Critical Artifact &amp; Pitfall Prevention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono"><strong>01</strong></td>
+            <td>IRS &amp; State Secretary of State</td>
+            <td>Exact legal business name &amp; physical street address (no PO boxes) matching IRS CP-575 / EIN letter</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>02</strong></td>
+            <td>Login.gov + SAM.gov UEI</td>
+            <td>Request 12-character UEI and select <em>All Awards</em> (not Financial Assistance Only if also bidding FAR contracts)</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>03</strong></td>
+            <td>DLA CAGE / NCAGE Verification</td>
+            <td>Verify NAICS codes (e.g., 541715 R&amp;D) and ownership data; respond immediately to DLA CAGE verification emails</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>04</strong></td>
+            <td>Grants.gov EBiz POC &amp; AOR</td>
+            <td>Electronic Business Point of Contact in SAM.gov must approve the Authorized Organization Representative (AOR) in Grants.gov</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>05</strong></td>
+            <td>Agency-Specific Portals</td>
+            <td>Register early in eRA Commons (NIH), Research.gov (NSF), PAMS (DOE), and SBIR.gov Company Registry</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Avoiding Annual Renewal &amp; Mismatch Traps</h2>
+      <ul>
+        <li><strong>Renew SAM.gov 60 Days Early:</strong> SAM.gov requires annual re-attestation of financial and banking (ACH) details. If registration expires between submission and award issuance, Grants Management Officers cannot obligate funds.</li>
+        <li><strong>Exact Address Punctuation Match:</strong> Abbreviations like <code>Ste</code> vs <code>Suite</code> or outdated registered agent addresses frequently fail SAM.gov's automated entity validation check—upload current articles of incorporation or utility bills proactively if prompted.</li>
+        <li><strong>Dual Backup AORs:</strong> Always maintain at least two active AORs and two SAM.gov Entity Administrators so single-person travel or illness never blocks deadline transmission.</li>
+      </ul>
+
+      <div class="article-callout">
+        <strong>Plan Ahead Using Live Deadlines:</strong> Sort active Grants.gov NOFOs by <strong>Soonest Deadline / Close</strong>
+        in our <a href="../">Live Explorer</a> and trigger SAM.gov onboarding immediately for any target solicitation closing within 90 days.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How long does initial SAM.gov entity registration take before submitting to Grants.gov?</h3>
+        <p>
+          Plan for 3 to 6 weeks. Entity documentation validation, IRS Taxpayer Identification Number (TIN) matching, and DLA
+          CAGE code assignment run sequentially and can delay Grants.gov submission if started near a NOFO deadline.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Did the Unique Entity ID (UEI) replace DUNS numbers for federal grants?</h3>
+        <p>
+          Yes. Since April 2022, the 12-character alphanumeric Unique Entity ID generated directly inside SAM.gov completely replaced
+          Dun &amp; Bradstreet DUNS numbers across Grants.gov, NSF, NIH, and federal procurement.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>What causes the most common Grants.gov rejection at submission time?</h3>
+        <p>
+          Expired annual SAM.gov renewal or lacking the Authorized Organization Representative (AOR) role linked to the Entity
+          Administrator inside Grants.gov Workspace prevents final SF-424 transmission.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GovGrants Terminal · Guide 06</span>
+      <span><a href="../">Live Explorer</a> · <a href="./">All 8 Guides</a> · <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Funding APIs</a></span>
+    </div>
+  </footer>
+</body>
+</html>

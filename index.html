@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gov Grants &amp; Sovereign Tender Finder | Live Grants.gov, NSF, NIH &amp; World Bank Terminal</title>
+  <meta
+    name="description"
+    content="Live non-dilutive federal funding and global sovereign procurement terminal aggregating active Grants.gov NOFOs, NSF R&amp;D awards, NIH RePORTER projects, and World Bank tenders with instant CSV export."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://khoaanh10.github.io/gov-grants-tender-finder/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gov Grants &amp; Sovereign Tender Finder | Live Non-Dilutive Funding Terminal" />
+  <meta
+    property="og:description"
+    content="Search live US Grants.gov opportunities, NSF R&amp;D awards, NIH RePORTER active grants, and World Bank international procurement tenders."
+  />
+  <meta property="og:url" content="https://khoaanh10.github.io/gov-grants-tender-finder/" />
+  <meta
+    property="og:image"
+    content="https://khoaanh10.github.io/gov-grants-tender-finder/assets/hero.png"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gov Grants & Sovereign Tender Finder",
+    "url": "https://khoaanh10.github.io/gov-grants-tender-finder/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Live non-dilutive funding and procurement explorer aggregating Grants.gov, NSF Awards, NIH RePORTER, and World Bank Tenders."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" class="brand">
+        <span class="brand-mark">GF</span>
+        <span>
+          GovGrants Terminal
+          <span class="brand-sub">Federal Grants &amp; Sovereign Procurement Feed</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#explorer">Live Explorer</a>
+        <a href="#commercial-apis">Commercial APIs</a>
+        <a href="#funding-guides">Funding Guides (8)</a>
+        <a
+          href="https://apify.com/murmuring_booth"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-cta"
+        >
+          Funding APIs &rarr;
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Live Funding Overview">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="live-status-text">CONNECTING TO SOVEREIGN GRANTS &amp; TENDERS FEED...</span>
+          </div>
+          <h1>Live Non-Dilutive Grants &amp; Sovereign Procurement Tender Finder</h1>
+          <p class="hero-lead">
+            Automated daily ingestion across <strong>Grants.gov</strong> posted federal NOFOs,
+            <strong>NSF Awards</strong>, <strong>NIH RePORTER</strong> active biomedical projects, and
+            <strong>World Bank</strong> global procurement notices. Filter by agency, search across AI,
+            energy, health &amp; cybersecurity, bookmark targets locally, and export clean CSV shortlists.
+          </p>
+          <div class="hero-actions">
+            <a href="#explorer" class="btn btn-primary">Search Live Opportunities</a>
+            <a href="./guides/" class="btn">Read 8 Funding Guides</a>
+            <a
+              href="https://apify.com/murmuring_booth"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-amber"
+            >
+              Commercial JSON / Webhook Feeds
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            src="./assets/hero.png"
+            alt="Dark-mode institutional funding intelligence network showing sovereign grant streams and global procurement nodes"
+          />
+          <div class="hero-visual-caption">
+            <span>Grants.gov · NSF · NIH · World Bank</span>
+            <span id="hero-meta-caption">Syncing live opportunities...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Live Dataset Metrics">
+      <article class="kpi-card">
+        <div class="kpi-label">Live Opportunities</div>
+        <div id="kpi-total-opps" class="kpi-value emerald">—</div>
+        <div id="kpi-total-meta" class="kpi-meta">4 official public APIs</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Trackable Capital</div>
+        <div id="kpi-trackable-usd" class="kpi-value sky">—</div>
+        <div id="kpi-volume-meta" class="kpi-meta">Ceilings, awards &amp; commitments</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Issuing Agencies</div>
+        <div id="kpi-agencies" class="kpi-value">—</div>
+        <div id="kpi-agencies-meta" class="kpi-meta">Federal &amp; multilateral authorities</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Scheduled Deadlines</div>
+        <div id="kpi-deadlines" class="kpi-value teal">—</div>
+        <div id="kpi-deadlines-meta" class="kpi-meta">Active close or expiration dates</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Saved Shortlist</div>
+        <div id="kpi-shortlist" class="kpi-value amber">0</div>
+        <div id="kpi-shortlist-meta" class="kpi-meta">Saved in browser localStorage</div>
+      </article>
+    </section>
+
+    <section id="explorer" class="panel" aria-label="Interactive Grant and Procurement Explorer">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Multi-Agency Grant &amp; Tender Explorer</h2>
+          <p class="panel-subtitle">
+            Switch between federal and multilateral feeds, filter by issuing agency or funding size, and export shortlisted targets.
+          </p>
+        </div>
+        <span id="explorer-live-badge" class="panel-badge">SYNCED DAILY</span>
+      </div>
+
+      <div class="source-tabs" role="tablist" aria-label="Funding Data Sources">
+        <button type="button" class="tab-btn active" data-source="ALL" role="tab" aria-selected="true">
+          All Sources <span class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-source="grants_gov" role="tab" aria-selected="false">
+          Grants.gov <span class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-source="nsf" role="tab" aria-selected="false">
+          NSF Awards <span class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-source="nih" role="tab" aria-selected="false">
+          NIH RePORTER <span class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-source="worldbank" role="tab" aria-selected="false">
+          World Bank Tenders <span class="tab-count">0</span>
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="filter-search">Keyword Search</label>
+          <input
+            id="filter-search"
+            class="input"
+            type="search"
+            placeholder="Search AI, cybersecurity, solar, CFDA, country, PI, opportunity #..."
+          />
+        </div>
+        <div class="field">
+          <label for="filter-agency">Issuing Agency / Authority</label>
+          <select id="filter-agency" class="select">
+            <option value="ALL">All Agencies</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-min-amount">Min Amount (USD)</label>
+          <select id="filter-min-amount" class="select">
+            <option value="0">Any Amount</option>
+            <option value="250000">$250,000+</option>
+            <option value="1000000">$1,000,000+</option>
+            <option value="5000000">$5,000,000+</option>
+            <option value="25000000">$25,000,000+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-sort">Sort Order</label>
+          <select id="filter-sort" class="select">
+            <option value="amountDesc">Highest Amount USD</option>
+            <option value="closeDateAsc">Soonest Deadline / Close</option>
+            <option value="openDateDesc">Newest Posted Date</option>
+            <option value="titleAsc">Title (A &rarr; Z)</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button
+            id="toggle-shortlist-only"
+            type="button"
+            class="shortlist-toggle"
+            aria-pressed="false"
+          >
+            <span>&#9733; Shortlist Only</span>
+            <span id="shortlist-btn-count" class="tab-count">0</span>
+          </button>
+          <button id="reset-filters-btn" type="button" class="btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="toolbar-meta">
+        <span id="toolbar-summary">Loading live opportunities...</span>
+        <div class="toolbar-meta-actions">
+          <button id="export-shortlist-csv-btn" type="button" class="btn btn-amber" disabled>
+            Export Shortlist CSV (0)
+          </button>
+          <button id="export-filtered-csv-btn" type="button" class="btn btn-primary">
+            Export Filtered CSV
+          </button>
+        </div>
+      </div>
+
+      <div id="opportunities-grid" class="opportunities-grid">
+        <div class="empty-state">Loading live dataset from <code>data/opportunities.json</code>...</div>
+      </div>
+    </section>
+
+    <section id="commercial-apis" aria-label="Commercial Data APIs">
+      <div class="section-heading">
+        <div>
+          <h2>Programmatic JSON Feeds &amp; Automated Tender Alerts</h2>
+          <p>Scale from manual browser search to scheduled webhook, CRM, and Slack/HubSpot ingestion via Apify Actors.</p>
+        </div>
+      </div>
+
+      <div class="upsell-grid">
+        <article class="upsell-card">
+          <div>
+            <div class="upsell-eyebrow">US Federal Grants Intelligence API</div>
+            <h3>US Gov Grants.gov, NSF &amp; NIH Funding Feed</h3>
+            <p>
+              Query unlimited multi-keyword combinations across Grants.gov NOFOs (with full synopsis &amp; ceiling enrichment),
+              NSF active awards, and NIH RePORTER v2 projects in normalized JSON.
+            </p>
+          </div>
+          <ul class="upsell-features">
+            <li>Full <code>fetchOpportunity</code> synopsis, award ceiling &amp; CFDA enrichment</li>
+            <li>Automated daily schedules, webhook triggers &amp; CRM export pipelines</li>
+            <li>Ideal for biotech founders, R&amp;D labs, grant consultants &amp; GovTech teams</li>
+          </ul>
+          <div class="upsell-footer">
+            <span class="actor-slug">apify.com/murmuring_booth · gov-grants-funding-feed</span>
+            <a
+              href="https://apify.com/murmuring_booth"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Launch gov-grants-funding-feed &rarr;
+            </a>
+          </div>
+        </article>
+
+        <article class="upsell-card amber-accent">
+          <div>
+            <div class="upsell-eyebrow">Global Sovereign Procurement Feed</div>
+            <h3>World Bank Global Procurement Tenders Intel</h3>
+            <p>
+              Extract global World Bank IFBs, Requests for Proposals, Expressions of Interest, submission deadlines,
+              procurement contacts, and multi-million-dollar parent project commitments.
+            </p>
+          </div>
+          <ul class="upsell-features">
+            <li>Filter by notice type (IFB, RFP, EOI, Contract Award) &amp; country</li>
+            <li>Enriched with borrower, implementing agency &amp; total commitment USD</li>
+            <li>Built for EPC contractors, consulting firms &amp; global B2G sales teams</li>
+          </ul>
+          <div class="upsell-footer">
+            <span class="actor-slug">apify.com/murmuring_booth · worldbank-tenders-intel</span>
+            <a
+              href="https://apify.com/murmuring_booth"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-amber"
+            >
+              Launch worldbank-tenders-intel &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="funding-guides" class="guides-section" aria-label="Non-Dilutive Funding and Procurement Playbooks">
+      <div class="section-heading">
+        <div>
+          <h2>Non-Dilutive Funding &amp; Sovereign Procurement Guides (8)</h2>
+          <p>Field manuals covering SBIR/STTR, CFDA taxonomy, World Bank bidding, NSF/NIH budget rules, SAM.gov &amp; NICRA.</p>
+        </div>
+        <a href="./guides/" class="btn">View All 8 Guides &rarr;</a>
+      </div>
+
+      <div class="guides-grid">
+        <a href="./guides/sbir-sttr-non-dilutive-playbook.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 01 · Equity-Free R&amp;D</span>
+            <h3>SBIR &amp; STTR Playbook: Phase I, Phase II &amp; Direct-to-Phase-II</h3>
+            <p>Agency caps, subcontracting limits (33% / 50%), and commercialization transition milestones.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+
+        <a href="./guides/grants-gov-cfda-assistance-listings.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 02 · Federal Taxonomy</span>
+            <h3>Grants.gov &amp; Assistance Listings (CFDA) Guide</h3>
+            <p>Decode 5-digit Assistance Listing numbers, NOFO eligibility codes, and ceiling vs. estimated funding.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+
+        <a href="./guides/world-bank-procurement-bidding-guide.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 03 · Sovereign B2G</span>
+            <h3>World Bank Procurement Bidding: RFB, RFP, EOI &amp; IPF Rules</h3>
+            <p>Navigate International Competitive Bidding, STEP notices, and technical qualification scoring.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+
+        <a href="./guides/nsf-awards-budget-pappg-rules.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 04 · NSF PAPPG</span>
+            <h3>NSF Grant Budget Rules: Two-Month Salary Cap &amp; Direct Costs</h3>
+            <p>Senior personnel limits, postdoctoral mentoring plans, equipment thresholds, and NSF award benchmarking.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+
+        <a href="./guides/nih-reporter-modular-r01-budgets.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 05 · NIH RePORTER</span>
+            <h3>NIH R01 Budget Architecture: Modular vs. Detailed &amp; Salary Cap</h3>
+            <p>Executive Level II salary cap math, $250K modular thresholds, and competitive IC payline benchmarking.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+
+        <a href="./guides/sam-gov-uei-cage-readiness.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 06 · Registration</span>
+            <h3>SAM.gov, UEI &amp; CAGE Code Pre-Award Readiness</h3>
+            <p>Avoid 4-week validation bottlenecks across SAM.gov entity validation, Login.gov, and Grants.gov Workspace.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+
+        <a href="./guides/federal-cost-share-indirect-nicra.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 07 · Indirect Rates</span>
+            <h3>NICRA Indirect Cost Recovery, 15% De Minimis &amp; Cost-Share</h3>
+            <p>Structure MTDC bases cleanly and avoid voluntary committed cost-share audit traps under 2 CFR 200.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+
+        <a href="./guides/sovereign-tender-compliance-bid-security.html" class="guide-card">
+          <div>
+            <span class="guide-tag">Guide 08 · Bid Compliance</span>
+            <h3>Sovereign Tender Compliance: Bid Security &amp; Beneficial Ownership</h3>
+            <p>Eliminate administrative disqualification on international RFBs via compliant bank guarantees and declarations.</p>
+          </div>
+          <span class="guide-read">Read Guide &rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>
+        GovGrants Terminal · Public records sourced directly from Grants.gov, NSF Awards API, NIH RePORTER v2, and World Bank Procurement Notices.
+      </span>
+      <span>
+        <a href="./guides/">8 Funding Guides</a> ·
+        <a href="./sitemap.xml">Sitemap</a> ·
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Commercial APIs</a>
+      </span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

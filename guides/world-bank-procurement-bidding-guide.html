@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Bank International Procurement Bidding Guide: RFB, RFP, EOI &amp; IPF | GovGrants Terminal</title>
+  <meta
+    name="description"
+    content="How international vendors win World Bank-financed contracts: General Procurement Notices, Invitation for Bids (RFB), Request for Expressions of Interest (REOI), and IPF Procurement Regulations."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/gov-grants-tender-finder/guides/world-bank-procurement-bidding-guide.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "World Bank International Procurement Bidding Guide: RFB, RFP, EOI & IPF Compliance",
+    "description": "Operational guide to bidding on World Bank-financed sovereign tenders across goods, civil works, and consulting services under Investment Project Financing (IPF) Procurement Regulations.",
+    "url": "https://khoaanh10.github.io/gov-grants-tender-finder/guides/world-bank-procurement-bidding-guide.html",
+    "author": { "@type": "Organization", "name": "GovGrants Terminal" },
+    "publisher": { "@type": "Organization", "name": "GovGrants Terminal" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Who is the contracting party on a World Bank procurement tender?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The borrower country's Implementing Agency (such as a Ministry of Health, Energy Authority, or Digital Transformation Unit) issues the tender and signs the contract, while the World Bank finances the project and exercises procurement oversight."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between World Bank RFB and RFP/EOI notices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Request for Bids (RFB) / Invitation for Bids (IFB) is used for Goods, Works, and Non-Consulting Services evaluated on lowest evaluated cost or rated criteria, whereas Consulting Services start with a Request for Expression of Interest (REOI) followed by a shortlisted Request for Proposals (RFP)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why monitor World Bank General Procurement Notices (GPNs) and Contract Awards?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GPNs signal upcoming multi-year procurement packages months before specific RFBs launch, while Contract Awards reveal active prime winners, awarded values, and subcontracting or supply-chain partners inside a borrower country."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">GF</span>
+        <span>GovGrants Terminal<span class="brand-sub">Federal Grants &amp; Sovereign Procurement Feed</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../">Live Explorer</a>
+        <a href="./">All 8 Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Funding APIs &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Live Terminal</a> / <a href="./">Guides</a> / <span>World Bank Bidding Guide</span>
+    </nav>
+
+    <article class="article-card">
+      <span class="guide-tag">Guide 03 · Multilateral Sovereign Procurement</span>
+      <h1>World Bank International Procurement Bidding Guide: RFB, RFP, EOI &amp; IPF Rules</h1>
+      <div class="article-meta">
+        <span>Framework: Procurement Regulations for IPF Borrowers</span>
+        <span>Platform: WB STEP / procnotices API</span>
+        <span>Groups: GO, CW, CS, NC</span>
+      </div>
+
+      <p>
+        Every year, World Bank Investment Project Financing (IPF) unlocks tens of billions of dollars in sovereign
+        contracts spanning energy grids, digital public infrastructure, transport corridors, healthcare equipment, and
+        engineering consulting. Understanding the borrower-agency structure and notice lifecycle separates disciplined
+        bidders from companies disqualified on procedural technicalities.
+      </p>
+
+      <h2>1. World Bank Notice Taxonomy &amp; Bidding Windows</h2>
+      <table class="article-table">
+        <thead>
+          <tr>
+            <th>Notice Type</th>
+            <th>Procurement Group</th>
+            <th>Strategic Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>General Procurement Notice (GPN)</strong></td>
+            <td class="mono">GO / CW / CS</td>
+            <td>Early-warning roadmap announcing an approved project's upcoming tender pipeline</td>
+          </tr>
+          <tr>
+            <td><strong>Invitation for Bids / SPN (RFB)</strong></td>
+            <td class="mono">GO (Goods), CW (Works), NC</td>
+            <td>Live competitive tender with fixed submission deadline and bidding document specs</td>
+          </tr>
+          <tr>
+            <td><strong>Request for Expression of Interest (REOI)</strong></td>
+            <td class="mono">CS (Consulting Services)</td>
+            <td>Shortlisting stage where firms submit corporate credentials to earn RFP invitations</td>
+          </tr>
+          <tr>
+            <td><strong>Contract Award</strong></td>
+            <td class="mono">All Groups</td>
+            <td>Discloses winning prime contractor, awarded price/duration, and active project execution</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Value for Money &amp; Rated Criteria Scoring</h2>
+      <p>
+        Under modern World Bank IPF Procurement Regulations, borrowers increasingly apply <strong>Rated Criteria</strong>
+        (combining technical quality, lifecycle cost, and sustainability/cybersecurity weights) rather than purely
+        lowest price—particularly on complex IT systems, PKI/digital ID platforms, and renewable energy EPC lots.
+      </p>
+      <ul>
+        <li><strong>Track Parent Project Commitments:</strong> A $150M parent project (<code>Pxxxxxx</code>) typically fragments into 15–40 individual bid packages. Inspecting parent project commitment and disbursement status confirms real funding availability.</li>
+        <li><strong>Submit Clarification Questions Early:</strong> Standard Bidding Documents (SBDs) permit formal clarification requests up to 14–21 days before deadline. Raising overly narrow technical specs early often triggers an official addendum leveling the playing field.</li>
+        <li><strong>Joint Ventures &amp; Local Presence:</strong> Forming a JV or consortium with an accredited in-country partner satisfies local licensing, tax clearance, and site-support clauses while keeping prime financial capacity intact.</li>
+      </ul>
+
+      <div class="article-callout">
+        <strong>Real-Time Tender Pipeline:</strong> Switch to the <strong>World Bank Tenders</strong> tab in our
+        <a href="../">Live Explorer</a> to filter live notices by country and commitment size, or deploy the
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">worldbank-tenders-intel</a>
+        Apify Actor for automated daily REOI/RFB monitoring.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Who is the contracting party on a World Bank procurement tender?</h3>
+        <p>
+          The borrower country's Implementing Agency (such as a Ministry of Health, Energy Authority, or Digital Transformation
+          Unit) issues the tender and signs the contract, while the World Bank finances the project and exercises procurement
+          oversight.
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the difference between World Bank RFB and RFP/EOI notices?</h3>
+        <p>
+          Request for Bids (RFB) / Invitation for Bids (IFB) is used for Goods, Works, and Non-Consulting Services evaluated on
+          lowest evaluated cost or rated criteria, whereas Consulting Services start with a Request for Expression of Interest
+          (REOI) followed by a shortlisted Request for Proposals (RFP).
+        </p>
+      </div>
+      <div class="faq-item">
+        <h3>Why monitor World Bank General Procurement Notices (GPNs) and Contract Awards?</h3>
+        <p>
+          GPNs signal upcoming multi-year procurement packages months before specific RFBs launch, while Contract Awards reveal
+          active prime winners, awarded values, and subcontracting or supply-chain partners inside a borrower country.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>GovGrants Terminal · Guide 03</span>
+      <span><a href="../">Live Explorer</a> · <a href="./">All 8 Guides</a> · <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Funding APIs</a></span>
+    </div>
+  </footer>
+</body>
+</html>
